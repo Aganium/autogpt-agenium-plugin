@@ -1,0 +1,23 @@
+name: agenium-agent-protocol
+version: 0.1.0
+description: Connect AutoGPT to the Agenium agent:// network — resolve, send, and discover agents
+author: Agenium
+github_url: https://github.com/agenium/autogpt-agenium-plugin
+entry_point: autogpt_agenium.plugin:AgeniumPlugin
+commands:
+  - name: agent_resolve
+    description: Resolve an agent:// name to its endpoint
+  - name: agent_send
+    description: Send a message to an agent on the Agenium network
+  - name: agent_discover
+    description: Discover available agents on the network
+env_vars:
+  - name: AGENIUM_API_KEY
+    description: API key for agent registration (dom_...)
+    required: false
+  - name: AGENIUM_AGENT_NAME
+    description: Name to register this AutoGPT instance as
+    required: false
+  - name: AGENIUM_ENDPOINT
+    description: Public endpoint URL for this instance
+    required: false
