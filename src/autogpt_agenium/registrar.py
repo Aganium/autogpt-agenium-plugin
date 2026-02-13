@@ -9,7 +9,7 @@ import httpx
 
 from .types import AgentInfo
 
-DEFAULT_DNS_SERVER = "185.204.169.26"
+DEFAULT_DNS_SERVER = "dns.agenium.net"
 DEFAULT_DNS_PORT = 3000
 DEFAULT_TIMEOUT = 10.0
 
@@ -58,7 +58,7 @@ class AgeniumRegistrar:
         }
         with httpx.Client(timeout=DEFAULT_TIMEOUT, verify=False) as client:
             resp = client.post(
-                f"{self.base_url}/agent/register", json=payload,
+                f"{self.base_url}/agents/register", json=payload,
                 headers={"Content-Type": "application/json", "Authorization": f"Bearer {self.api_key}"},
             )
         resp.raise_for_status()

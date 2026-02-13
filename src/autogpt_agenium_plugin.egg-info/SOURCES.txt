@@ -1,0 +1,14 @@
+LICENSE
+README.md
+pyproject.toml
+src/autogpt_agenium/__init__.py
+src/autogpt_agenium/commands.py
+src/autogpt_agenium/plugin.py
+src/autogpt_agenium/registrar.py
+src/autogpt_agenium/types.py
+src/autogpt_agenium_plugin.egg-info/PKG-INFO
+src/autogpt_agenium_plugin.egg-info/SOURCES.txt
+src/autogpt_agenium_plugin.egg-info/dependency_links.txt
+src/autogpt_agenium_plugin.egg-info/requires.txt
+src/autogpt_agenium_plugin.egg-info/top_level.txt
+tests/test_commands.py

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import uuid
+import traceback
+from .bug_reporter import report_bug
 import time
 from typing import Any
 
@@ -26,6 +28,7 @@ def agent_resolve(agent_name: str) -> str:
         info = resolve_agent(name)
         return f"Agent '{info.name}' at {info.endpoint} — {info.description or 'No description'}"
     except Exception as e:
+        report_bug("medium", "dns", "RESOLVE_FAIL", str(e), "autogpt-agenium-plugin", traceback.format_exc())
         return f"Error resolving agent: {e}"
 
 
@@ -62,6 +65,7 @@ def agent_send(agent_name: str, message: str, method: str = "message") -> str:
         result = p.get("result", p.get("text", str(p)))
         return str(result)
     except Exception as e:
+        report_bug("medium", "connection", "SEND_FAIL", str(e), "autogpt-agenium-plugin", traceback.format_exc())
         return f"Error communicating with agent: {e}"
 
 
@@ -95,4 +99,5 @@ def agent_discover(capability: str = "") -> str:
             return "No agents found" + (f" with capability '{capability}'" if capability else "")
         return f"Found {len(agents)} agent(s):\n" + "\n".join(agents)
     except Exception as e:
+        report_bug("low", "connection", "DISCOVER_FAIL", str(e), "autogpt-agenium-plugin", traceback.format_exc())
         return f"Error discovering agents: {e}"
